@@ -1,8 +1,13 @@
 const Libro = require('../models/libros.model');
 const HttpError = require('../utils/httpError');
 
-const validar = ({ titulo, autor } = {}) => {
-  if (!titulo || !autor) throw new HttpError(400, 'titulo y autor son obligatorios');
+const validar = (datos) => {
+  const { titulo, autor, anio, isbn } = datos || {};
+  if (typeof titulo !== 'string' || !titulo.trim() || typeof autor !== 'string' || !autor.trim()) {
+    throw new HttpError(400, 'titulo y autor son obligatorios');
+  }
+  if (anio != null && !Number.isInteger(anio)) throw new HttpError(400, 'anio debe ser entero');
+  if (isbn != null && (typeof isbn !== 'string' || !isbn.trim())) throw new HttpError(400, 'isbn debe ser texto no vacio');
 };
 
 const traducirErrorDb = (err) => {

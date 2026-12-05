@@ -9,7 +9,7 @@ app.use(express.json());
 app.use(logger);
 
 app.use('/api/libros', librosRoutes);
-// TODO (Parte 5): app.use('/api/prestamos', prestamosRoutes);
+app.use('/api/prestamos', require('./routes/prestamos.routes'));
 
 app.use((req, res) => res.status(404).json({ error: 'Ruta no encontrada' }));
 app.use(errorHandler);
