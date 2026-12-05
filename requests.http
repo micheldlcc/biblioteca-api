@@ -1,0 +1,107 @@
+@base = http://localhost:3000/api
+# Ejecutar en orden sobre una base vacia. Cambiar los IDs si ya hay registros.
+
+### Crear libro (201)
+POST {{base}}/libros
+Content-Type: application/json
+
+{"titulo": "El Aleph", "autor": "Jorge Luis Borges", "anio": 1949, "isbn": "111"}
+
+### Listar libros (200)
+GET {{base}}/libros
+
+### Filtrar por autor (200)
+GET {{base}}/libros?autor=Borges
+
+### Filtro sin coincidencias (200)
+GET {{base}}/libros?autor=Cervantes
+
+### Consultar libro (200)
+GET {{base}}/libros/1
+
+### Actualizar libro (200)
+PUT {{base}}/libros/1
+Content-Type: application/json
+
+{"titulo": "El Aleph (edicion revisada)", "autor": "Jorge Luis Borges", "anio": 1949, "isbn": "111"}
+
+### Falta autor (400)
+POST {{base}}/libros
+Content-Type: application/json
+
+{"titulo": "Sin autor"}
+
+### Titulo vacio (400)
+POST {{base}}/libros
+Content-Type: application/json
+
+{"titulo": "   ", "autor": "Borges"}
+
+### ISBN duplicado (409)
+POST {{base}}/libros
+Content-Type: application/json
+
+{"titulo": "Otro", "autor": "Alguien", "isbn": "111"}
+
+### Libro inexistente (404)
+GET {{base}}/libros/9999
+
+### Prestamo sin datos (400)
+POST {{base}}/prestamos
+Content-Type: application/json
+
+{}
+
+### Prestar libro inexistente (404)
+POST {{base}}/prestamos
+Content-Type: application/json
+
+{"libro_id": 9999, "nombre_usuario": "Ana"}
+
+### Registrar prestamo (201)
+POST {{base}}/prestamos
+Content-Type: application/json
+
+{"libro_id": 1, "nombre_usuario": "Ana"}
+
+### Disponibilidad durante prestamo (200)
+GET {{base}}/libros/1
+
+### Libro no disponible (409)
+POST {{base}}/prestamos
+Content-Type: application/json
+
+{"libro_id": 1, "nombre_usuario": "Luis"}
+
+### Listar prestamos (200)
+GET {{base}}/prestamos
+
+### No eliminar historial relacionado (409)
+DELETE {{base}}/libros/1
+
+### Devolver libro (200)
+PUT {{base}}/prestamos/1/devolver
+
+### Disponibilidad despues de devolver (200)
+GET {{base}}/libros/1
+
+### Devolucion repetida (409)
+PUT {{base}}/prestamos/1/devolver
+
+### Prestamo inexistente (404)
+PUT {{base}}/prestamos/9999/devolver
+
+### Crear libro para eliminar (201)
+POST {{base}}/libros
+Content-Type: application/json
+
+{"titulo": "Libro temporal", "autor": "Autor temporal"}
+
+### Eliminar libro (204)
+DELETE {{base}}/libros/2
+
+### Verificar eliminacion (404)
+GET {{base}}/libros/2
+
+### Ruta inexistente (404)
+GET {{base}}/ruta-inexistente
